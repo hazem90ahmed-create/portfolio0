@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر - تسوق بذكاء</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="https://cdj.cloudflare.com/ajax/libs/font-awesome/6.4.0/cdd/all.main.css" rel="stylesheet">
+    </head>
+    <body>
+        <!-- header -->
+        <header class="header">
+            <div class="header-top">
+                <a herf="#" class="logo" onclick="showHome">
+                    <i class="fas fa-shopping-bag"></i>
+                    متجرك
+                </a>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتجات, ماركات, تصنيفات..." onkeyup="searchProducts">
+                    <button onclick="searchProducts"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a herf="#" onclick="showLogin()">
+                        <i class="fas fa-user"></i>
+                        <span>تسجيل الدخول</span>
+                    </a>
+                    <a herf="#" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>السلة</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="nav-categories">
+                <a herf="#" class="active" onclick="filterCategory('all')">الكل</a>
+                <a herf="#" onclick="filterCategory('electronics')">إلكترونيات</a>
+                <a herf="#" onclick="filterCategory('fashion')">ازياء</a>
+                <a herf="#" onclick="filterCategory('home')">منزل و مطبخ</a>
+                <a herf="#" onclick="filterCategory('sports')">رياضة</a>
+                <a herf="#" onclick="filterCategory('books')">كتب</a>
+                <a herf="#" onclick="filterCategory('beauty')">جمال و عناية</a> 
+            </nav>
+        </header>
+        <!-- Hero Section -->
+        <section class="hero" id="heroSection">
+            <div class="hero-content">
+                <h1>تسوق بذكاء ،<br>وفر أكتر !</h1>
+                <p>أكتشف ألاف المنتجات بأفضل الاسعار،توصيل سريع وضمان استرجاع خلال 30 يوم</p>
+                <butten class="btn-primaty" onclick="scrolltoproducts()">تسوق الان
+                    <i class="fas fa-arrow-right"></i>
+                </butten>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600" alt="shopping">
+            </div>
+        </section>
+        <!-- categories -->
+        <section class="categories-section">
+            <h2 class="section-tittle"><i class="fas fa-th-large"></i> التصنيفات</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- categories will be loaded by JS -->
+            </div>
+        </section>
+        <!-- products -->
+        <section class="products-section" id="productsSection">
+            <div class="products-header">
+                <h2 class="section-tittle"><i class="fas fa-fire"></i> المنتجات المميزه</h2>
+                <div class="filter-buttons">
+                    <button class="btn-filter active" onclick="filterByCategory('all')">الكل</button>
+                    <button class="btn-filter" onclick="filterByCategory('electronics')">إلكترونيات</button>
+                    <button class="btn-filter" onclick="filterByCategory('fashion')">ازياء</button>
+                    <button class="btn-filter" onclick="filterByCategory('home')">منزل و مطبخ</button>
+                    <button class="btn-filter" onclick="filterByCategory('sports')">رياضة</button>
+                    <button class="btn-filter" onclick="filterByCategory('books')">كتب</button>
+                    <button class="btn-filter" onclick="filterByCategory('beauty')">جمال و عناية</button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- products will be loaded by JS -->
+        </section> 
+        <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> سلة المشتريات</h2>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="cartTotal">0 ج.م</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> إتمام الشراء
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be loaded by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">تمت الإضافة للسلة!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>عن المتجر</h3>
+                <ul>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">وظائف</a></li>
+                    <li><a href="#">الاستدامة</a></li>
+                    <li><a href="#">الصحافة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>خدمة العملاء</h3>
+                <ul>
+                    <li><a href="#">مركز المساعدة</a></li>
+                    <li><a href="#">تتبع الطلب</a></li>
+                    <li><a href="#">سياسة الإرجاع</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>سياسات</h3>
+                <ul>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">خيارات الإعلانات</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> تويتر</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> انستغرام</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 متجرك. جميع الحقوق محفوظة.</p>
+            <p>© BY HAZEM AHMED</p>
+        </div>
+    
+    <script src="script.js"></script>
+    </body>
+</html>
